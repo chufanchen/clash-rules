@@ -1,0 +1,25 @@
+# Personal additions only. No policy target in payload.
+payload:
+- DOMAIN-SUFFIX,chatgpt.com
+- DOMAIN-SUFFIX,openai.com
+- DOMAIN-SUFFIX,oaistatic.com
+- DOMAIN-SUFFIX,oaiusercontent.com
+- DOMAIN-SUFFIX,oaistatsig.com
+- DOMAIN-SUFFIX,claude.ai
+- DOMAIN-SUFFIX,anthropic.com
+- DOMAIN-SUFFIX,perplexity.ai
+- DOMAIN-SUFFIX,grok.com
+- DOMAIN-SUFFIX,x.ai
+- DOMAIN,gemini.google.com
+- DOMAIN,aistudio.google.com
+- DOMAIN,generativelanguage.googleapis.com
+- DOMAIN,notebooklm.google.com
+- DOMAIN-SUFFIX,cursor.com
+- DOMAIN-SUFFIX,cursor.sh
+- DOMAIN,copilot.microsoft.com
+- DOMAIN-SUFFIX,githubcopilot.com
+- DOMAIN,copilot-proxy.githubusercontent.com
+- DOMAIN-SUFFIX,poe.com
+- DOMAIN-SUFFIX,chat.mistral.ai
+- DOMAIN,api.mistral.ai
+- DOMAIN-SUFFIX,elevenlabs.io

@@ -1,0 +1,22 @@
+# Personal additions only. No policy target in payload.
+payload:
+- DOMAIN,scholar.google.com
+- DOMAIN-SUFFIX,arxiv.org
+- DOMAIN-SUFFIX,biorxiv.org
+- DOMAIN-SUFFIX,medrxiv.org
+- DOMAIN-SUFFIX,overleaf.com
+- DOMAIN-SUFFIX,webofscience.com
+- DOMAIN-SUFFIX,scopus.com
+- DOMAIN-SUFFIX,doi.org
+- DOMAIN-SUFFIX,crossref.org
+- DOMAIN-SUFFIX,sciencedirect.com
+- DOMAIN-SUFFIX,springer.com
+- DOMAIN-SUFFIX,springernature.com
+- DOMAIN-SUFFIX,nature.com
+- DOMAIN-SUFFIX,wiley.com
+- DOMAIN-SUFFIX,jstor.org
+- DOMAIN-SUFFIX,ieee.org
+- DOMAIN-SUFFIX,acm.org
+- DOMAIN-SUFFIX,semanticscholar.org
+- DOMAIN-SUFFIX,openalex.org
+- DOMAIN,pubmed.ncbi.nlm.nih.gov

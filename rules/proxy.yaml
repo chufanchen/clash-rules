@@ -1,0 +1,5 @@
+# Personal additions only. No policy target in payload.
+payload:
+- DOMAIN-SUFFIX,wikipedia.org
+- DOMAIN-SUFFIX,wikimedia.org
+- DOMAIN-SUFFIX,archive.org

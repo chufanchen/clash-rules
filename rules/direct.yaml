@@ -1,0 +1,4 @@
+# Personal additions only. No policy target in payload.
+payload:
+- DOMAIN,localhost
+- DOMAIN-SUFFIX,localhost
