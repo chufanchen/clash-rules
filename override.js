@@ -2,7 +2,8 @@
 // Keep this file as a public template; fill actual names only in your local copy.
 function main(config) {
   const OPT = {
-    githubRaw: "", // https://raw.githubusercontent.com/OWNER/clash-rules/main (no final slash)
+    githubRaw: "https://raw.githubusercontent.com/chufanchen/clash-rules/main", // https://raw.githubusercontent.com/OWNER/clash-rules/main (no final slash)
+    aiNodeRegex: "家宽|住宅|ISP",
     aiNodes: [], // exact, individually verified node names, e.g. ["US Dedicated 01"]
     aiProviders: [], // exact provider names if the subscription uses proxy-providers
     generalGroup: "", // exact existing group name; empty = infer from original MATCH
@@ -30,10 +31,47 @@ function main(config) {
   const base = OPT.githubRaw.trim().replace(/\/+$/, "");
   const upstream = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/";
   const reserved = new Set(["DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE", "GLOBAL"]);
-  const allow = [...new Set(OPT.aiNodes.filter(n => typeof n === "string" && n && !reserved.has(n) && !groupNames.has(n)))];
-  const selected = allow.filter(n => names.has(n) && !proxies.some(p => p.name === n && ["direct", "reject", "pass"].includes(String(p.type).toLowerCase())));
-  const use = allow.length ? [...new Set(OPT.aiProviders.filter(p => Object.prototype.hasOwnProperty.call(providers,p)))] : [];
-  const ai = {name: prefix + "AI", type: "select", "empty-fallback": "REJECT"};
+  const allow = [...new Set(
+    OPT.aiNodes.filter(n =>
+      typeof n === "string" &&
+      n &&
+      !reserved.has(n) &&
+      !groupNames.has(n)
+    )
+  )];
+  const regex = OPT.aiNodeRegex ? new RegExp(OPT.aiNodeRegex, "i"): null;
+  const selected = proxies
+    .filter(p =>
+      !reserved.has(p.name) &&
+      !groupNames.has(p.name) &&
+      !["direct", "reject", "pass"].includes(
+        String(p.type).toLowerCase()
+      ) &&
+      (allow.includes(p.name) ||
+        (regex && regex.test(p.name)))
+    )
+    .map(p => p.name);
+  const patterns = allow.map(n =>
+    "^" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"
+  );
+  if (regex) patterns.push(OPT.aiNodeRegex);
+  const use = patterns.length
+    ? OPT.aiProviders.filter(p =>
+        Object.prototype.hasOwnProperty.call(providers, p))
+    : [];
+  const ai = {
+    name: prefix + "AI",
+    type: "select",
+    "empty-fallback": "REJECT"
+  };
+  if (selected.length) ai.proxies = selected;
+  if (use.length) {
+    ai.use = use;
+    ai.filter = "(?i)(" + patterns.join("|") + ")";
+  }
+  if (!selected.length && !use.length) {
+    ai.proxies = ["REJECT"];
+  }
   if (selected.length) ai.proxies = selected;
   if (use.length) {
     ai.use = use;
